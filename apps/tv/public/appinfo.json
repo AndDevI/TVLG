@@ -1,0 +1,18 @@
+{
+  "id": "org.blacktechnologies.jarvisos",
+  "version": "0.1.0",
+  "vendor": "Black Technologies",
+  "type": "web",
+  "main": "index.html",
+  "title": "Jarvis OS",
+  "appDescription": "Launcher Jarvis OS para TV LG",
+  "icon": "icon.png",
+  "largeIcon": "largeIcon.png",
+  "splashBackground": "splash.png",
+  "iconColor": "#000000",
+  "resolution": "1920x1080",
+  "disableBackHistoryAPI": true,
+  "handlesRelaunch": false,
+  "transparent": false,
+  "requiredPermissions": ["applications", "applications.launcher"]
+}

@@ -1,0 +1,21 @@
+{
+  "$comment": "Código que roda NA TV. lib limitada a ES5 + DOM + o que o Chromium 38 (webOS 3.x) já tem, para o typecheck barrar APIs inexistentes no aparelho. Ver docs/adr/ADR-002-alvo-de-runtime.md.",
+  "compilerOptions": {
+    "target": "ES2015",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ES5", "ES2015.Promise", "ES2015.Collection", "ES2015.Symbol", "ES2015.Iterable", "DOM"],
+    "types": [],
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "noEmit": true
+  },
+  "include": ["src/**/*.ts"]
+}
