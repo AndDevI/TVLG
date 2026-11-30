@@ -1,0 +1,17 @@
+{
+  "$comment": "Código que roda no computador/CI: build, testes e config.",
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2023", "DOM"],
+    "types": ["node"],
+    "strict": true,
+    "isolatedModules": true,
+    "resolveJsonModule": true,
+    "allowImportingTsExtensions": true,
+    "skipLibCheck": true,
+    "noEmit": true
+  },
+  "include": ["build/**/*.ts", "test/**/*.ts", "vite.config.ts", "src/**/*.ts"]
+}

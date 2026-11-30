@@ -1,0 +1,41 @@
+# Gate de qualidade de todo PR/push na main (plano §6 Fase 6 e §12 DoD).
+# Gera o .ipk como artefato — NUNCA publica nem instala nada na TV.
+name: check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: apps/tv
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/tv/package-lock.json
+      - run: npm ci
+      # typecheck (lib ES5) → lint de compatibilidade → testes → build ES5 → .ipk → validação
+      - run: npm run check
+      - uses: actions/upload-artifact@v7
+        with:
+          name: jarvis-os-ipk-${{ github.sha }}
+          path: build/*.ipk
+          if-no-files-found: error
+          retention-days: 14
